@@ -8,8 +8,7 @@ namespace TMA.TestAnalyst.Stage2.Pages
         private static readonly By InventoryContainer = By.Id("inventory_container");
         private static readonly By CartBadge = By.CssSelector(".shopping_cart_badge");
         private static readonly By CartLink = By.CssSelector(".shopping_cart_link");
-        private static readonly By addToCart = By.XPath($"//div[text()='Sauce Labs Bckpack']/ancestor::div[contains(@class,'inventory_item')]//button");
-
+       //removed the misleading line with typo in backpack, it was not needed and could cause confusion
         public InventoryPage(IWebDriver driver) : base(driver) { }
 
         public void WaitUntilLoaded()
@@ -21,12 +20,13 @@ namespace TMA.TestAnalyst.Stage2.Pages
         public bool IsLoaded() => Driver.FindElements(InventoryContainer).Count > 0;
 
         public void AddProductToCart(string productName)
-        {
-            // Locate the product's tile by name, then its Add button.
-            var addButton = Driver.FindElement(
-                By.XPath($"//div[text()='{productName}']/ancestor::div[@class='inventory_item']//button[text()='ADD TO CART']"));
-            addButton.Click();
-        }
+{
+    // SauceDemo buttons expose a stable data-test id derived from the name,
+    // e.g. "Sauce Labs Backpack" -> "add-to-cart-sauce-labs-backpack".
+    var slug = productName.ToLower().Replace(" ", "-");
+    Click(By.CssSelector($"[data-test='add-to-cart-{slug}']"));
+}
+
 
         public string GetCartBadgeText() => WaitUntilVisible(CartBadge).Text;
 

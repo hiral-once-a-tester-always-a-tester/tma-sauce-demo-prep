@@ -27,8 +27,7 @@ namespace TMA.TestAnalyst.Stage2.StepDefinitions
         [Then(@"the cart should contain (.*) item")]
         public void ThenTheCartShouldContain(int count)
         {
-            Assert.That(_driver.FindElements(By.CssSelector(".shopping_cart_link")).Count,
-                Is.GreaterThanOrEqualTo(0));
-        }
+            Assert.That(_inventoryPage.GetCartBadgeText(), Is.EqualTo(count.ToString()));
+        }//changed the step definition to use GetCartBadgeText() instead of directly accessing the CartBadge element, to ensure we are using the page object method for consistency and maintainability.
     }
 }
