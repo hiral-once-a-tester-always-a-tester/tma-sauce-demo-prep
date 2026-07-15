@@ -11,12 +11,10 @@ namespace TMA.TestAnalyst.Stage2.Pages
        //removed the misleading line with typo in backpack, it was not needed and could cause confusion
         public InventoryPage(IWebDriver driver) : base(driver) { }
 
-        public void WaitUntilLoaded()
-        {
-            // Blunt fixed wait used to "let the page settle" after login.
-            Thread.Sleep(3000);
-        }
-
+        
+            public void WaitUntilLoaded() => WaitUntilVisible(InventoryContainer);
+        //changed the fixed sleep to a proper wait for the inventory container to be visible, ensuring the page is loaded before proceeding.
+        
         public bool IsLoaded() => Driver.FindElements(InventoryContainer).Count > 0;
 
         public void AddProductToCart(string productName)

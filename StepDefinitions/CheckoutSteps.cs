@@ -21,11 +21,13 @@ namespace TMA.TestAnalyst.Stage2.StepDefinitions
 
         [When(@"I check out with first name ""(.*)"", last name ""(.*)"" and postal code ""(.*)""")]
         public void WhenICheckOutWith(string firstName, string lastName, string postalCode)
-        {
-            // EXTENSION: open the cart, start checkout, enter the details and finish.
-            // Use _inventoryPage, _cartPage and _checkoutPage.
-            throw new NotImplementedException("EXTENSION: implement the checkout flow.");
+        {   
+            _inventoryPage.OpenCart();
+            _cartPage.Checkout();
+            _checkoutPage.EnterCustomerInformation(firstName, lastName, postalCode);
+            _checkoutPage.Finish();
         }
+
 
         [Then(@"I should see the order confirmation ""(.*)""")]
         public void ThenIShouldSeeTheOrderConfirmation(string expected)

@@ -1,4 +1,4 @@
-using System;
+
 using OpenQA.Selenium;
 
 namespace TMA.TestAnalyst.Stage2.Pages
@@ -20,20 +20,25 @@ namespace TMA.TestAnalyst.Stage2.Pages
     public class CheckoutPage : BasePage
     {
         public CheckoutPage(IWebDriver driver) : base(driver) { }
+            private static readonly By FirstName      = By.CssSelector("[data-test='firstName']");
+            private static readonly By LastName       = By.CssSelector("[data-test='lastName']");
+            private static readonly By PostalCode     = By.CssSelector("[data-test='postalCode']");
+            private static readonly By ContinueButton = By.CssSelector("[data-test='continue']");
+            private static readonly By FinishButton   = By.CssSelector("[data-test='finish']");
+            private static readonly By Confirmation   = By.CssSelector("[data-test='complete-header']");
 
-        public void EnterCustomerInformation(string firstName, string lastName, string postalCode)
-        {
-            throw new NotImplementedException("EXTENSION: enter the customer details and continue.");
-        }
+            public void EnterCustomerInformation(string firstName, string lastName, string postalCode)
+            {
+                EnterText(FirstName, firstName);
+                EnterText(LastName, lastName);
+                EnterText(PostalCode, postalCode);
+                Click(ContinueButton);
+            }
 
-        public void Finish()
-        {
-            throw new NotImplementedException("EXTENSION: click Finish to place the order.");
-        }
+            public void Finish() => Click(FinishButton);
 
-        public string GetConfirmationMessage()
-        {
-            throw new NotImplementedException("EXTENSION: return the order confirmation header text.");
-        }
+            public string GetConfirmationMessage() => WaitUntilVisible(Confirmation).Text;
+
+        
     }
 }

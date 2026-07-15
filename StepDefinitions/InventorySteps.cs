@@ -8,12 +8,12 @@ namespace TMA.TestAnalyst.Stage2.StepDefinitions
     [Binding]
     public class InventorySteps
     {
-        private readonly IWebDriver _driver;
+        //removed the IWebDriver dependency from the constructor, as it is not needed in this step definition class. The InventoryPage is already being injected and can handle driver interactions internally.
         private readonly InventoryPage _inventoryPage;
 
-        public InventorySteps(IWebDriver driver, InventoryPage inventoryPage)
+        public InventorySteps( InventoryPage inventoryPage)
         {
-            _driver = driver;
+          
             _inventoryPage = inventoryPage;
         }
 
