@@ -30,6 +30,20 @@ namespace TMA.TestAnalyst.Stage2.StepDefinitions
             _inventoryPage.WaitUntilLoaded();
         }
 
+        [When(@"I attempt to sign in as ""(.*)"" with password ""(.*)""")]
+        public void WhenIAttemptToSignInAs(string username, string password)
+        {
+            // No WaitUntilLoaded() here on purpose — a failed login never reaches
+            // the products page, so we stay on the login screen to read the error.
+            _loginPage.LoginAs(username, password);
+        }
+
+        [Then(@"the login error message reads ""(.*)""")]
+        public void ThenTheLoginErrorMessageReads(string expected)
+        {
+            Assert.That(_loginPage.GetErrorMessage(), Is.EqualTo(expected));
+        }
+
         [Then(@"the products page is displayed")]
         public void ThenTheProductsPageIsDisplayed()
         {
