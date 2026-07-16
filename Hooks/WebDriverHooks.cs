@@ -29,6 +29,14 @@ namespace TMA.TestAnalyst.Stage2.Hooks
             }
             options.AddArgument("--window-size=1280,900");
 
+            // Suppress Chrome's native "password found in a data breach" / save-password
+            // popups. They are browser UI (not page elements or JS alerts), so they can't
+            // be reliably dismissed with Selenium and would otherwise intercept clicks.
+            options.AddArgument("--disable-features=PasswordLeakDetection");
+            options.AddUserProfilePreference("credentials_enable_service", false);
+            options.AddUserProfilePreference("profile.password_manager_enabled", false);
+            options.AddUserProfilePreference("profile.password_manager_leak_detection", false);
+
             // Selenium Manager (4.6+) resolves the matching chromedriver automatically.
             _driver = new ChromeDriver(options);
 
